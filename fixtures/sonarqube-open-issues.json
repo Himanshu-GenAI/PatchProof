@@ -1,0 +1,26 @@
+{
+  "_fixture": true,
+  "description": "Synthetic local fixture for offline development; not a real SonarQube report.",
+  "issues": [
+    {
+      "key": "fixture-maintainability-001",
+      "rule": "typescript:S3776",
+      "severity": "MAJOR",
+      "component": "patchproof:src/minicart/cart.ts",
+      "line": 20,
+      "message": "Reduce this function's cognitive complexity",
+      "status": "OPEN",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "fixture-outside-scope-001",
+      "rule": "typescript:S1192",
+      "severity": "BLOCKER",
+      "component": "patchproof:src/config.ts",
+      "line": 1,
+      "message": "Sensitive configuration finding",
+      "status": "OPEN",
+      "type": "SECURITY_HOTSPOT"
+    }
+  ]
+}
