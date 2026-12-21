@@ -1,0 +1,16 @@
+{
+  "taskId": "engineer-77d7c7b08ae6",
+  "source": "development",
+  "originalCommit": "HEAD",
+  "sourceIssueId": "fixture-recovery-readability-001",
+  "targetFile": "src/minicart/cart.ts",
+  "startedAt": "2026-01-01T00:00:00.000Z",
+  "endedAt": "2026-01-01T00:00:01.000Z",
+  "changedFiles": [
+    "src/minicart/cart.ts"
+  ],
+  "attemptCount": 1,
+  "verificationStatus": "awaiting_verification",
+  "status": "PROPOSED",
+  "changeSummary": "Fixture-only readability proposal; not an official Engineer run."
+}

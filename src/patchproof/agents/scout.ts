@@ -1,4 +1,21 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import type { PatchCandidate, SonarIssue, SonarSeverity } from "../types.js";
+
+export type ScoutEvidence = {
+  source: "fixture" | "live";
+  executedAt: string;
+  issueCount: number;
+  candidate: PatchCandidate | null;
+};
+
+export const saveScoutEvidence = (projectRoot: string, source: "fixture" | "live", evidence: ScoutEvidence): string => {
+  const directory = resolve(projectRoot, "storage", `scout-${source}`);
+  mkdirSync(directory, { recursive: true });
+  const path = join(directory, `scout-${Date.now()}.json`);
+  writeFileSync(path, `${JSON.stringify(evidence, null, 2)}\n`, "utf8");
+  return path;
+};
 
 const severityScore: Record<SonarSeverity, number> = {
   BLOCKER: 500,

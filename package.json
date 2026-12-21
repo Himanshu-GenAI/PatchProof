@@ -12,7 +12,20 @@
     "scout": "node --experimental-strip-types src/patchproof/cli.ts scout",
     "shift": "node --experimental-strip-types src/patchproof/cli.ts shift",
     "resume": "node --experimental-strip-types src/patchproof/cli.ts resume",
-    "status": "node --experimental-strip-types src/patchproof/cli.ts status"
+    "status": "node --experimental-strip-types src/patchproof/cli.ts status",
+    "engineer:check": "node --experimental-strip-types src/patchproof/cli.ts engineer-check",
+    "engineer:dev": "node --experimental-strip-types src/patchproof/cli.ts engineer-dev",
+    "engineer": "node --experimental-strip-types src/patchproof/cli.ts engineer",
+    "verify:dev": "node --experimental-strip-types src/patchproof/cli.ts verify",
+    "verify": "node --experimental-strip-types src/patchproof/cli.ts verify",
+    "verify:status": "node --experimental-strip-types src/patchproof/cli.ts verify-status",
+    "report:dev": "node --experimental-strip-types src/patchproof/cli.ts report",
+    "report": "node --experimental-strip-types src/patchproof/cli.ts report",
+    "report:status": "node --experimental-strip-types src/patchproof/cli.ts report-status",
+    "recovery:test": "node --experimental-strip-types src/patchproof/cli.ts recovery-test",
+    "recovery:demo": "node --experimental-strip-types src/patchproof/cli.ts recovery-demo",
+    "recovery:status": "node --experimental-strip-types src/patchproof/cli.ts recovery-status",
+    "recovery:resume": "node --experimental-strip-types src/patchproof/cli.ts recovery-resume"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.9.0"

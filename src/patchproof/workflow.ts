@@ -13,7 +13,13 @@ import {
   type JsonObject,
 } from "@future-agi/omega-core";
 import { loadDotEnv, requireLiveSonarConfig } from "./config.ts";
-import { selectPatchCandidate } from "./agents/scout.ts";
+import { runEngineerTask } from "./agents/engineer.ts";
+import type { EngineerEvidence } from "./agents/engineer.ts";
+import { verifySavedEngineerTask } from "./agents/verifier.ts";
+import type { VerificationEvidence } from "./agents/verifier.ts";
+import { generateReport } from "./agents/reporter.ts";
+import type { ReportResult } from "./agents/reporter.ts";
+import { saveScoutEvidence, selectPatchCandidate } from "./agents/scout.ts";
 import { SonarCloudClient } from "./integrations/sonarcloud.ts";
 import type { PatchCandidate, SonarIssue, SonarQualityGate } from "./types.ts";
 import {
@@ -26,6 +32,10 @@ export type ShiftInput = {
   mode: "fixture" | "live";
   componentKey: string;
   fixturePath: string;
+  engineerMode: "none" | "development" | "live";
+  verificationMode: "none" | "development" | "live";
+  reportMode: "none" | "development" | "live";
+  candidateOverride: PatchCandidate | null;
 };
 
 export type ShiftRunOptions = {
@@ -39,6 +49,10 @@ export const defaultShiftInput: ShiftInput = {
   mode: "fixture",
   componentKey: "patchproof",
   fixturePath: "fixtures/sonarqube-open-issues.json",
+  engineerMode: "none",
+  verificationMode: "none",
+  reportMode: "none",
+  candidateOverride: null,
 };
 
 const projectPath = (projectRoot: string, relativePath: string): string => {
@@ -103,7 +117,7 @@ const createTools = (projectRoot: string) => {
   });
 
   const scoutTool = tool<
-    { issues: SonarIssue[]; qualityGate: SonarQualityGate | null },
+    { issues: SonarIssue[]; qualityGate: SonarQualityGate | null; source: "fixture" | "live" },
     { candidate: PatchCandidate | null; findings: number; qualityGate: SonarQualityGate | null }
   >({
   name: "scout_patch_candidate",
@@ -111,15 +125,89 @@ const createTools = (projectRoot: string) => {
   inputSchema: {
     issues: { type: "array", items: { type: "object" } },
     qualityGate: { type: ["object", "null"] },
+    source: { type: "string", enum: ["fixture", "live"] },
   },
-    execute: ({ issues, qualityGate }) => ({
-      candidate: selectPatchCandidate(issues),
-      findings: issues.length,
-      qualityGate,
-    }),
+    execute: ({ issues, qualityGate, source }) => {
+      const candidate = selectPatchCandidate(issues);
+      saveScoutEvidence(projectRoot, source, {
+        source,
+        executedAt: new Date().toISOString(),
+        issueCount: issues.length,
+        candidate,
+      });
+      return { candidate, findings: issues.length, qualityGate };
+    },
   });
 
-  return { retrieveIssuesTool, scoutTool };
+  const engineerTool = tool<
+    {
+      candidate: PatchCandidate | null;
+      engineerMode: "none" | "development" | "live";
+      candidateOverride: PatchCandidate | null;
+    },
+    { status: string; evidence: EngineerEvidence | null }
+  >({
+    name: "engineer_patch_candidate",
+    description: "Delegate one approved candidate to Tirion in an isolated worktree.",
+    inputSchema: {
+      candidate: { type: ["object", "null"] },
+      engineerMode: { type: "string", enum: ["none", "development", "live"] },
+      candidateOverride: { type: ["object", "null"] },
+    },
+    execute: async ({ candidate, engineerMode, candidateOverride }) => {
+      if (engineerMode === "none") return { status: "SKIPPED", evidence: null };
+      const selected = engineerMode === "development" ? candidateOverride : candidate;
+      const evidence = await runEngineerTask(selected, {
+        projectRoot,
+        source: engineerMode === "development" ? "development" : "live",
+        evidenceDirectory: resolve(
+          projectRoot,
+          "storage",
+          engineerMode === "development" ? "engineer-development" : "engineer",
+        ),
+      });
+      return { status: evidence.status, evidence };
+    },
+  });
+
+  const verifierTool = tool<
+    { engineerEvidence: EngineerEvidence | null; verificationMode: "none" | "development" | "live" },
+    { status: string; evidence: VerificationEvidence | null }
+  >({
+    name: "verify_engineer_patch",
+    description: "Verify the saved Engineer patch in isolated baseline and proposed worktrees.",
+    inputSchema: {
+      engineerEvidence: { type: ["object", "null"] },
+      verificationMode: { type: "string", enum: ["none", "development", "live"] },
+    },
+    execute: async ({ engineerEvidence, verificationMode }) => {
+      if (verificationMode === "none" || !engineerEvidence?.taskId) {
+        return { status: "SKIPPED", evidence: null };
+      }
+      const evidence = await verifySavedEngineerTask({
+        projectRoot,
+        taskId: engineerEvidence.taskId,
+        source: verificationMode,
+      });
+      return { status: evidence.finalVerdict, evidence };
+    },
+  });
+
+  const reporterTool = tool<
+    { reportMode: "none" | "development" | "live" },
+    { status: string; report: ReportResult | null }
+  >({
+    name: "generate_morning_report",
+    description: "Aggregate recorded evidence into the local PatchProof morning report.",
+    inputSchema: { reportMode: { type: "string", enum: ["none", "development", "live"] } },
+    execute: ({ reportMode }) => {
+      if (reportMode === "none") return { status: "SKIPPED", report: null };
+      const report = generateReport({ projectRoot, source: reportMode });
+      return { status: "COMPLETED", report };
+    },
+  });
+
+  return { retrieveIssuesTool, scoutTool, engineerTool, verifierTool, reporterTool };
 };
 
 export function createMaintenanceWorkflow(workflowTools: ReturnType<typeof createTools>) {
@@ -141,10 +229,27 @@ export function createMaintenanceWorkflow(workflowTools: ReturnType<typeof creat
         arguments: {
           issues: "{{nodes.retrieve-issues.content.issues}}",
           qualityGate: "{{nodes.retrieve-issues.content.qualityGate}}",
+          source: "{{input.mode}}",
         },
       }),
-      outputStep("selected-task", {
-        inputFrom: "nodes.scout.content",
+      toolStep("engineer", workflowTools.engineerTool, {
+        arguments: {
+          candidate: "{{nodes.scout.content.candidate}}",
+          engineerMode: "{{input.engineerMode}}",
+          candidateOverride: "{{input.candidateOverride}}",
+        },
+      }),
+      toolStep("verifier", workflowTools.verifierTool, {
+        arguments: {
+          engineerEvidence: "{{nodes.engineer.content.evidence}}",
+          verificationMode: "{{input.verificationMode}}",
+        },
+      }),
+      toolStep("reporter", workflowTools.reporterTool, {
+        arguments: { reportMode: "{{input.reportMode}}" },
+      }),
+      outputStep("reporter-result", {
+        inputFrom: "nodes.reporter.content",
       }),
     ],
   }).workflow;
@@ -168,7 +273,11 @@ export async function runShift(
   const logicalJournalRunId = journalId(input, options);
   const tools = new ToolRegistry({ validateInput: true });
   const workflowTools = createTools(projectRoot);
-  tools.register(workflowTools.retrieveIssuesTool).register(workflowTools.scoutTool);
+  tools.register(workflowTools.retrieveIssuesTool)
+    .register(workflowTools.scoutTool)
+    .register(workflowTools.engineerTool)
+    .register(workflowTools.verifierTool)
+    .register(workflowTools.reporterTool);
   const drainController = new AbortController();
   const workflow = createMaintenanceWorkflow(workflowTools);
   const runner = new AgentWorkflowRunner({
@@ -219,7 +328,11 @@ export async function resumeShift(options: ShiftRunOptions = {}) {
   const logicalJournalRunId = saved.journalRunId ?? saved.workflowRunId;
   const tools = new ToolRegistry({ validateInput: true });
   const workflowTools = createTools(projectRoot);
-  tools.register(workflowTools.retrieveIssuesTool).register(workflowTools.scoutTool);
+  tools.register(workflowTools.retrieveIssuesTool)
+    .register(workflowTools.scoutTool)
+    .register(workflowTools.engineerTool)
+    .register(workflowTools.verifierTool)
+    .register(workflowTools.reporterTool);
   const workflow = createMaintenanceWorkflow(workflowTools);
   const runner = new AgentWorkflowRunner({
     runtime: new OmegaRuntime({

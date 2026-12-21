@@ -17,6 +17,7 @@ logs/
 *.temp
 *.log
 .tmp/
+.tmp-clean-recovery-*/
 tmp/
 
 # Isolated working copies
