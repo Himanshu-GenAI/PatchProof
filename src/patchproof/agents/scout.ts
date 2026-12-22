@@ -1,11 +1,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { PatchCandidate, SonarIssue, SonarSeverity } from "../types.js";
+import type { PatchCandidate, SonarIssue, SonarSeverity, SonarQualityGate } from "../types.js";
 
 export type ScoutEvidence = {
   source: "fixture" | "live";
   executedAt: string;
   issueCount: number;
+  issueKeys?: string[];
+  qualityGate: SonarQualityGate | null;
   candidate: PatchCandidate | null;
 };
 

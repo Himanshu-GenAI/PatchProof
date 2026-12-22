@@ -18,6 +18,15 @@ import {
 } from "./workflow.ts";
 import type { SonarIssue } from "./types.ts";
 import {
+  exportOvernightEvidence,
+  generateOvernightReport,
+  parseOvernightArgs,
+  readOvernightStatus,
+  resumeOvernight,
+  runOvernight,
+  runOvernightPreflight,
+} from "./overnight.ts";
+import {
   comparisonCountFromArgs,
   RECOVERY_COMPARISON_COUNT,
   recoveryRootFromArgs,
@@ -104,6 +113,40 @@ const main = async (): Promise<void> => {
     return;
   }
 
+  if (command === "overnight-check") {
+    printJson(await runOvernightPreflight());
+    return;
+  }
+
+  if (command === "overnight") {
+    const parsed = parseOvernightArgs(process.argv.slice(3));
+    printJson(await runOvernight({ ...parsed }));
+    return;
+  }
+
+  if (command === "overnight-status") {
+    printJson(readOvernightStatus() ?? { status: "no-overnight-shift" });
+    return;
+  }
+
+  if (command === "overnight-resume") {
+    printJson(await resumeOvernight());
+    return;
+  }
+
+  if (command === "overnight-report") {
+    printJson(generateOvernightReport() ?? { status: "no-overnight-shift" });
+    return;
+  }
+
+  if (command === "overnight-export") {
+    const shiftIndex = process.argv.indexOf("--shift-id");
+    const outputIndex = process.argv.indexOf("--output");
+    if (shiftIndex < 0 || outputIndex < 0) throw new Error("overnight-export requires --shift-id <id> and --output <directory>");
+    printJson({ shiftId: process.argv[shiftIndex + 1], output: exportOvernightEvidence(process.cwd(), process.argv[shiftIndex + 1], process.argv[outputIndex + 1]) });
+    return;
+  }
+
   if (command === "engineer-check") {
     printJson(await runTirionConnectivity());
     return;
@@ -130,7 +173,14 @@ const main = async (): Promise<void> => {
 
   if (command === "report") {
     const source = live ? "live" : "development";
-    printJson(generateReport({ source }));
+    const shiftIndex = process.argv.indexOf("--shift-id");
+    const previewIndex = process.argv.indexOf("--preview-dir");
+    const shiftId = shiftIndex >= 0 ? process.argv[shiftIndex + 1] : undefined;
+    printJson(generateReport({
+      source,
+      overnightStatePath: live && shiftId ? resolve(process.cwd(), "storage", "overnight", shiftId, "state.json") : undefined,
+      outputDirectory: previewIndex >= 0 ? process.argv[previewIndex + 1] : undefined,
+    }));
     return;
   }
 
@@ -183,6 +233,7 @@ const main = async (): Promise<void> => {
         source: "fixture",
         executedAt: new Date().toISOString(),
         issueCount: fixtureIssues().length,
+        qualityGate: null,
         candidate: selectPatchCandidate(fixtureIssues()),
       });
       return;
@@ -204,6 +255,7 @@ const main = async (): Promise<void> => {
       source: "live",
       executedAt: new Date().toISOString(),
       issueCount: issues.length,
+      qualityGate,
       candidate: selectPatchCandidate(issues),
     });
     return;
@@ -243,7 +295,7 @@ const main = async (): Promise<void> => {
     return;
   }
 
-  console.error("Usage: engineer-check | engineer-dev | engineer --live | verify --task <id> [--live] | verify-status --task <id> [--live] | report [--live] | report-status [--live] | scout [--live] | shift [--live] [--pause-after-retrieve] | resume | status | recovery-test | recovery-demo | recovery-status | recovery-resume");
+  console.error("Usage: engineer-check | engineer-dev | engineer --live | verify --task <id> [--live] | verify-status --task <id> [--live] | report [--live] | report-status [--live] | scout [--live] | shift [--live] [--pause-after-retrieve] | resume | status | recovery-test | recovery-demo | recovery-status | recovery-resume | overnight-check | overnight -- --live --minutes 15 | overnight-status | overnight-resume | overnight-report");
   process.exitCode = 1;
 };
 

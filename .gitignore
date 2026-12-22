@@ -12,6 +12,10 @@ storage/
 reports/
 logs/
 
+# Sanitized shift evidence remains local by default; explicitly export and force-add only the selected official shift.
+runs/*
+!runs/.gitkeep
+
 # Temporary files and local execution artifacts
 *.tmp
 *.temp

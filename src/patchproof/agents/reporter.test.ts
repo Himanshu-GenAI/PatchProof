@@ -125,6 +125,37 @@ describe("Reporter", () => {
     expect(html).not.toContain("100% observed match");
   });
 
+  it("reports a completed no-eligible live shift without stale patch evidence", () => {
+    const projectRoot = root();
+    const shiftId = "shift-preview";
+    const state = {
+      version: "overnight-v1", shiftId, mode: "live", rehearsal: true,
+      startedAt: "2026-01-01T00:00:00.000Z", intendedFinishAt: "2026-01-01T00:15:00.000Z", endedAt: "2026-01-01T00:15:02.000Z",
+      originalCommit: "abc", durationMs: 900000, scoutIntervalMs: 120000, regressionIntervalMs: 60000,
+      nextScheduledAt: "2026-01-01T00:15:02.000Z", status: "COMPLETED", completedCycles: 15,
+      completedTaskFingerprints: [], regressionScenarioIds: [], successfulOperations: 30, failedOperations: 0, skippedOperations: 0,
+      activeProcessingMs: 17500, scheduledWaitingMs: 882500, downtimeMs: 0, lastCheckpointAt: "2026-01-01T00:15:02.000Z",
+      lastSonar: { requestedAt: "2026-01-01T00:14:00.000Z", revision: "abc", findings: 0, qualityGateStatus: "OK", eligibleCandidate: null, skippedCandidates: [], connectionFailure: null },
+      lastRegression: { batchId: "b", seed: 1, startedAt: "2026-01-01T00:14:00.000Z", endedAt: "2026-01-01T00:14:01.000Z", durationMs: 1, scenarioCount: 1000, executionCount: 1000, passedCount: 1000, failedCount: 0, skippedCount: 0, uniqueInputCount: 1000, repeatedBoundaryCount: 10, categoryCounts: {}, inputFingerprints: [], scenarioIds: [], failures: [] },
+      failures: [], recoveryHistory: [], liveSonarQueries: 8, uniqueIssuesDiscovered: 0, eligibleMaintenanceTasks: 0,
+      engineerProposals: 0, verifiedPatches: 0, rejectedPatches: 0, comparisonMismatches: 0, currentEngineerTaskId: null, currentVerifierTaskId: null,
+    };
+    mkdirSync(join(projectRoot, "storage", "overnight", shiftId), { recursive: true });
+    mkdirSync(join(projectRoot, "runs", shiftId), { recursive: true });
+    writeFileSync(join(projectRoot, "storage", "overnight", shiftId, "state.json"), JSON.stringify(state));
+    writeFileSync(join(projectRoot, "runs", shiftId, "regression-results.json"), JSON.stringify([state.lastRegression]));
+    writeFileSync(join(projectRoot, "runs", shiftId, "events.jsonl"), JSON.stringify({ timestamp: state.startedAt, kind: "shift-start", detail: "started" }) + "\n");
+    const result = generateReport({ projectRoot, source: "live", overnightStatePath: join("storage", "overnight", shiftId, "state.json"), outputDirectory: join("preview", shiftId) });
+    expect(result.report.status).toBe("COMPLETED_NO_ELIGIBLE_FIXES");
+    expect(result.report.summary).toContain("No eligible maintenance issues were found");
+    expect(result.report.qualityGate.status).toBe("PASSED");
+    expect(result.report.patchQualityGate.status).toBe("NOT_APPLICABLE");
+    expect(result.report.metrics.rejectedPatches).toBe(0);
+    expect(result.report.verifier.status).toBe("Skipped");
+    expect(result.report.change.taskId).toBeNull();
+    expect(result.htmlPath).toContain("preview");
+  });
+
   it("orders recorded timeline events chronologically", () => {
     const projectRoot = root();
     writeEvidence(projectRoot);

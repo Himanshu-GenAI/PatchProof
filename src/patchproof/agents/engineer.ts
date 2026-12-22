@@ -308,7 +308,6 @@ export async function runEngineerTask(
       verificationStatus: "not_run",
       status: "NO_ELIGIBLE_TASK",
     };
-    writeJsonAtomically(join(evidenceDirectory, "NO_ELIGIBLE_TASK.json"), evidence);
     return evidence;
   }
 

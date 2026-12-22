@@ -36,6 +36,7 @@ export type ShiftInput = {
   verificationMode: "none" | "development" | "live";
   reportMode: "none" | "development" | "live";
   candidateOverride: PatchCandidate | null;
+  attemptedFingerprints?: string[];
 };
 
 export type ShiftRunOptions = {
@@ -53,6 +54,7 @@ export const defaultShiftInput: ShiftInput = {
   verificationMode: "none",
   reportMode: "none",
   candidateOverride: null,
+attemptedFingerprints: [],
 };
 
 const projectPath = (projectRoot: string, relativePath: string): string => {
@@ -117,7 +119,7 @@ const createTools = (projectRoot: string) => {
   });
 
   const scoutTool = tool<
-    { issues: SonarIssue[]; qualityGate: SonarQualityGate | null; source: "fixture" | "live" },
+    { issues: SonarIssue[]; qualityGate: SonarQualityGate | null; source: "fixture" | "live"; attemptedFingerprints?: string[] },
     { candidate: PatchCandidate | null; findings: number; qualityGate: SonarQualityGate | null }
   >({
   name: "scout_patch_candidate",
@@ -126,13 +128,16 @@ const createTools = (projectRoot: string) => {
     issues: { type: "array", items: { type: "object" } },
     qualityGate: { type: ["object", "null"] },
     source: { type: "string", enum: ["fixture", "live"] },
+    attemptedFingerprints: { type: "array", items: { type: "string" } },
   },
-    execute: ({ issues, qualityGate, source }) => {
-      const candidate = selectPatchCandidate(issues);
+    execute: ({ issues, qualityGate, source, attemptedFingerprints }) => {
+      const candidate = selectPatchCandidate(issues, new Set(attemptedFingerprints ?? []));
       saveScoutEvidence(projectRoot, source, {
         source,
         executedAt: new Date().toISOString(),
         issueCount: issues.length,
+        issueKeys: issues.map((issue) => issue.key),
+        qualityGate,
         candidate,
       });
       return { candidate, findings: issues.length, qualityGate };
@@ -157,6 +162,7 @@ const createTools = (projectRoot: string) => {
     execute: async ({ candidate, engineerMode, candidateOverride }) => {
       if (engineerMode === "none") return { status: "SKIPPED", evidence: null };
       const selected = engineerMode === "development" ? candidateOverride : candidate;
+      if (!selected) return { status: "NO_ELIGIBLE_TASK", evidence: null };
       const evidence = await runEngineerTask(selected, {
         projectRoot,
         source: engineerMode === "development" ? "development" : "live",
@@ -181,7 +187,13 @@ const createTools = (projectRoot: string) => {
       verificationMode: { type: "string", enum: ["none", "development", "live"] },
     },
     execute: async ({ engineerEvidence, verificationMode }) => {
-      if (verificationMode === "none" || !engineerEvidence?.taskId) {
+      if (
+        verificationMode === "none" ||
+        !engineerEvidence?.taskId ||
+        engineerEvidence.status !== "PROPOSED" ||
+        !engineerEvidence.patchPath ||
+        !engineerEvidence.sanitizedDiff
+      ) {
         return { status: "SKIPPED", evidence: null };
       }
       const evidence = await verifySavedEngineerTask({
@@ -230,6 +242,7 @@ export function createMaintenanceWorkflow(workflowTools: ReturnType<typeof creat
           issues: "{{nodes.retrieve-issues.content.issues}}",
           qualityGate: "{{nodes.retrieve-issues.content.qualityGate}}",
           source: "{{input.mode}}",
+          attemptedFingerprints: "{{input.attemptedFingerprints}}",
         },
       }),
       toolStep("engineer", workflowTools.engineerTool, {
