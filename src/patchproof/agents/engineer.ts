@@ -140,7 +140,8 @@ export const assertIsolatedWorktree = (projectRoot: string, worktreePath: string
 };
 
 export const changedFilesFromOutput = (diffNames: string, untrackedNames: string): string[] =>
-  [...new Set(`${diffNames}\n${untrackedNames}`.split(/\r?\n/).map((line) => line.trim()).filter(Boolean))].sort();
+  [...new Set(`${diffNames}\n${untrackedNames}`.split(/\r?\n/).map((line) => line.trim()).filter(Boolean))]
+    .sort((left, right) => left.localeCompare(right));
 
 export const unauthorizedChanges = (
   changedFiles: string[],

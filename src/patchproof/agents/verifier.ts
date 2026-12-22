@@ -235,28 +235,26 @@ export async function compareMiniCartBehaviour(
   sourceRevision: string,
   comparisonCount = 10_000,
   seed = 20261221,
-  progress: ComparisonProgress & { onBatch?: (progress: ComparisonProgress) => void } = {
-    nextComparisonIndex: 0,
-    mismatches: [],
-  },
+  progress?: ComparisonProgress & { onBatch?: (progress: ComparisonProgress) => void },
 ): Promise<{ comparisonCount: number; matchingComparisons: number; mismatches: BehaviourMismatch[]; evaluatedComparisonCount: number; processEvaluatedComparisonCount: number; firstEvaluatedComparisonIndex: number | null; lastEvaluatedComparisonIndex: number | null; repeatedCompletedOperations: number; skippedCompletedOperations: number; inputTrace: ComparisonInputTrace[] }> {
+  const currentProgress = progress ?? { nextComparisonIndex: 0, mismatches: [] };
   const baseline = await import(`${pathToFileURL(baselineCartPath).href}?baseline=${seed}`) as typeof import("../../minicart/cart.ts");
   const proposed = await import(`${pathToFileURL(proposedCartPath).href}?proposed=${seed}`) as typeof import("../../minicart/cart.ts");
-  const mismatches: BehaviourMismatch[] = [...progress.mismatches];
+  const mismatches: BehaviourMismatch[] = [...currentProgress.mismatches];
   let comparisons = 0;
-  let lastBatch = progress.nextComparisonIndex;
-  let evaluatedComparisonCount = progress.evaluatedComparisonCount ?? 0;
+  let lastBatch = currentProgress.nextComparisonIndex;
+  let evaluatedComparisonCount = currentProgress.evaluatedComparisonCount ?? 0;
   let processEvaluatedComparisonCount = 0;
   let firstEvaluatedComparisonIndex: number | null = null;
   let lastEvaluatedComparisonIndex: number | null = null;
-  let repeatedCompletedOperations = progress.repeatedCompletedOperations ?? 0;
-  let skippedCompletedOperations = progress.skippedCompletedOperations ?? 0;
-  const inputTrace: ComparisonInputTrace[] = [...(progress.inputTrace ?? [])];
+  let repeatedCompletedOperations = currentProgress.repeatedCompletedOperations ?? 0;
+  let skippedCompletedOperations = currentProgress.skippedCompletedOperations ?? 0;
+  const inputTrace: ComparisonInputTrace[] = [...(currentProgress.inputTrace ?? [])];
   let currentTrace: Array<{ index: number; hash: string; input: JsonValue }> = [];
   const compare = (functionName: string, input: unknown, evaluate: () => { left: unknown; right: unknown }, caseSeed?: number) => {
     const comparisonIndex = comparisons;
     comparisons += 1;
-    if (comparisonIndex < progress.nextComparisonIndex) {
+    if (comparisonIndex < currentProgress.nextComparisonIndex) {
       skippedCompletedOperations += 1;
       return;
     }
@@ -283,11 +281,11 @@ export async function compareMiniCartBehaviour(
         lastInput: traceItems[traceItems.length - 1].input,
         sequenceHash: hashText(traceItems.map((item) => `${item.index}:${item.hash}`).join("|")),
       });
-      progress.onBatch?.({
+      currentProgress.onBatch?.({
         checkpointVersion: 1,
         taskId,
-        patchIdentity: progress.patchIdentity,
-        verificationConfig: progress.verificationConfig,
+        patchIdentity: currentProgress.patchIdentity,
+        verificationConfig: currentProgress.verificationConfig,
         nextComparisonIndex: comparisons,
         mismatches: [...mismatches],
         evaluatedComparisonCount,
