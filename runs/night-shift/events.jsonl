@@ -1,0 +1,178 @@
+{"timestamp":"2026-12-22T21:28:47.903Z","kind":"shift-start","detail":"Live overnight shift started for 28800000ms"}
+{"timestamp":"2026-12-22T21:28:47.966Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-1","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-22T21:28:49.523Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-1","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-22T21:28:49.539Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-1","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T21:28:49.543Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-1","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T21:28:49.593Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-1","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":48,"status":"PASSED"}
+{"timestamp":"2026-12-22T21:28:49.615Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-1","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T21:43:47.929Z","kind":"wait","detail":"Scheduled waiting completed after 898298ms","durationMs":898298}
+{"timestamp":"2026-12-22T21:43:47.934Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-2","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T21:43:48.087Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-2","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":149,"status":"PASSED"}
+{"timestamp":"2026-12-22T21:43:48.155Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-2","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T21:58:47.918Z","kind":"wait","detail":"Scheduled waiting completed after 899734ms","durationMs":899734}
+{"timestamp":"2026-12-22T21:58:47.922Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-3","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-22T21:58:49.625Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-3","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-22T21:58:49.648Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-3","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T21:58:49.657Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-3","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T21:58:49.715Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-3","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":57,"status":"PASSED"}
+{"timestamp":"2026-12-22T21:58:49.748Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-3","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T22:13:47.913Z","kind":"wait","detail":"Scheduled waiting completed after 898150ms","durationMs":898150}
+{"timestamp":"2026-12-22T22:13:47.918Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-4","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T22:13:48.036Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-4","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":113,"status":"PASSED"}
+{"timestamp":"2026-12-22T22:13:48.079Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-4","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T22:28:47.916Z","kind":"wait","detail":"Scheduled waiting completed after 899820ms","durationMs":899820}
+{"timestamp":"2026-12-22T22:28:47.920Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-5","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-22T22:28:49.549Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-5","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-22T22:28:49.604Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-5","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T22:28:49.617Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-5","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T22:28:49.706Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-5","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":88,"status":"PASSED"}
+{"timestamp":"2026-12-22T22:28:49.758Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-5","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T22:43:47.918Z","kind":"wait","detail":"Scheduled waiting completed after 898131ms","durationMs":898131}
+{"timestamp":"2026-12-22T22:43:47.924Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-6","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T22:43:48.038Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-6","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":106,"status":"PASSED"}
+{"timestamp":"2026-12-22T22:43:48.096Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-6","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T22:58:47.909Z","kind":"wait","detail":"Scheduled waiting completed after 899770ms","durationMs":899770}
+{"timestamp":"2026-12-22T22:58:47.911Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-7","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-22T22:58:49.596Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-7","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-22T22:58:49.628Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-7","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T22:58:49.649Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-7","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T22:58:49.698Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-7","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":47,"status":"PASSED"}
+{"timestamp":"2026-12-22T22:58:49.742Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-7","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T23:13:47.914Z","kind":"wait","detail":"Scheduled waiting completed after 898148ms","durationMs":898148}
+{"timestamp":"2026-12-22T23:13:47.915Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-8","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T23:13:47.960Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-8","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":42,"status":"PASSED"}
+{"timestamp":"2026-12-22T23:13:48.003Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-8","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T23:28:47.917Z","kind":"wait","detail":"Scheduled waiting completed after 899893ms","durationMs":899893}
+{"timestamp":"2026-12-22T23:28:47.919Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-9","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-22T23:28:49.474Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-9","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-22T23:28:49.509Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-9","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T23:28:49.521Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-9","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T23:28:49.569Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-9","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":46,"status":"PASSED"}
+{"timestamp":"2026-12-22T23:28:49.617Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-9","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T23:43:47.905Z","kind":"wait","detail":"Scheduled waiting completed after 898261ms","durationMs":898261}
+{"timestamp":"2026-12-22T23:43:47.907Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-10","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T23:43:47.952Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-10","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":42,"status":"PASSED"}
+{"timestamp":"2026-12-22T23:43:48.010Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-10","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T23:58:47.911Z","kind":"wait","detail":"Scheduled waiting completed after 899871ms","durationMs":899871}
+{"timestamp":"2026-12-22T23:58:47.913Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-11","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-22T23:58:49.527Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-11","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-22T23:58:49.563Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-11","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-22T23:58:49.582Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-11","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-22T23:58:49.626Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-11","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":42,"status":"PASSED"}
+{"timestamp":"2026-12-22T23:58:49.681Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-11","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T00:13:47.918Z","kind":"wait","detail":"Scheduled waiting completed after 898206ms","durationMs":898206}
+{"timestamp":"2026-12-23T00:13:47.920Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-12","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T00:13:47.960Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-12","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":38,"status":"PASSED"}
+{"timestamp":"2026-12-23T00:13:48.013Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-12","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T00:28:47.919Z","kind":"wait","detail":"Scheduled waiting completed after 899873ms","durationMs":899873}
+{"timestamp":"2026-12-23T00:28:47.921Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-13","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-23T00:28:49.412Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-13","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-23T00:28:49.453Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-13","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T00:28:49.469Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-13","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T00:28:49.525Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-13","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":54,"status":"PASSED"}
+{"timestamp":"2026-12-23T00:28:49.588Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-13","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T00:43:47.910Z","kind":"wait","detail":"Scheduled waiting completed after 898287ms","durationMs":898287}
+{"timestamp":"2026-12-23T00:43:47.912Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-14","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T00:43:47.954Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-14","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":39,"status":"PASSED"}
+{"timestamp":"2026-12-23T00:43:48.026Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-14","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T00:58:47.916Z","kind":"wait","detail":"Scheduled waiting completed after 899856ms","durationMs":899856}
+{"timestamp":"2026-12-23T00:58:47.918Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-15","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-23T00:58:49.219Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-15","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-23T00:58:49.272Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-15","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T00:58:49.288Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-15","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T00:58:49.325Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-15","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":35,"status":"PASSED"}
+{"timestamp":"2026-12-23T00:58:49.400Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-15","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T01:13:47.912Z","kind":"wait","detail":"Scheduled waiting completed after 898479ms","durationMs":898479}
+{"timestamp":"2026-12-23T01:13:47.913Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-16","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T01:13:47.959Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-16","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":44,"status":"PASSED"}
+{"timestamp":"2026-12-23T01:13:48.050Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-16","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T01:28:47.914Z","kind":"wait","detail":"Scheduled waiting completed after 899821ms","durationMs":899821}
+{"timestamp":"2026-12-23T01:28:47.915Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-17","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-23T01:28:49.307Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-17","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-23T01:28:49.355Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-17","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T01:28:49.373Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-17","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T01:28:49.414Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-17","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":39,"status":"PASSED"}
+{"timestamp":"2026-12-23T01:28:49.492Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-17","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T01:43:47.914Z","kind":"wait","detail":"Scheduled waiting completed after 898386ms","durationMs":898386}
+{"timestamp":"2026-12-23T01:43:47.916Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-18","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T01:43:47.972Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-18","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":53,"status":"PASSED"}
+{"timestamp":"2026-12-23T01:43:48.074Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-18","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T01:58:47.913Z","kind":"wait","detail":"Scheduled waiting completed after 899790ms","durationMs":899790}
+{"timestamp":"2026-12-23T01:58:47.914Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-19","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-23T01:58:49.260Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-19","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-23T01:58:49.315Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-19","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T01:58:49.333Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-19","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T01:58:49.375Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-19","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":40,"status":"PASSED"}
+{"timestamp":"2026-12-23T01:58:49.460Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-19","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T02:13:47.915Z","kind":"wait","detail":"Scheduled waiting completed after 898417ms","durationMs":898417}
+{"timestamp":"2026-12-23T02:13:47.916Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-20","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T02:13:47.966Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-20","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":47,"status":"PASSED"}
+{"timestamp":"2026-12-23T02:13:48.080Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-20","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T02:28:47.919Z","kind":"wait","detail":"Scheduled waiting completed after 899792ms","durationMs":899792}
+{"timestamp":"2026-12-23T02:28:47.920Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-21","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-23T02:28:49.190Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-21","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-23T02:28:49.264Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-21","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T02:28:49.287Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-21","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T02:28:49.358Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-21","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":68,"status":"PASSED"}
+{"timestamp":"2026-12-23T02:28:49.432Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-21","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T02:43:47.917Z","kind":"wait","detail":"Scheduled waiting completed after 898445ms","durationMs":898445}
+{"timestamp":"2026-12-23T02:43:47.919Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-22","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T02:43:47.952Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-22","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":30,"status":"PASSED"}
+{"timestamp":"2026-12-23T02:43:48.058Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-22","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T02:58:47.905Z","kind":"wait","detail":"Scheduled waiting completed after 899799ms","durationMs":899799}
+{"timestamp":"2026-12-23T02:58:47.906Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-23","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-23T02:58:49.129Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-23","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-23T02:58:49.211Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-23","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T02:58:49.237Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-23","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T02:58:49.310Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-23","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":69,"status":"PASSED"}
+{"timestamp":"2026-12-23T02:58:49.418Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-23","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T03:13:47.907Z","kind":"wait","detail":"Scheduled waiting completed after 898435ms","durationMs":898435}
+{"timestamp":"2026-12-23T03:13:47.908Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-24","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T03:13:47.946Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-24","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":34,"status":"PASSED"}
+{"timestamp":"2026-12-23T03:13:48.054Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-24","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T03:28:47.912Z","kind":"wait","detail":"Scheduled waiting completed after 899804ms","durationMs":899804}
+{"timestamp":"2026-12-23T03:28:47.914Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-25","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-23T03:28:49.131Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-25","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-23T03:28:49.214Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-25","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T03:28:49.241Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-25","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T03:28:49.312Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-25","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":65,"status":"PASSED"}
+{"timestamp":"2026-12-23T03:28:49.427Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-25","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T03:43:47.907Z","kind":"wait","detail":"Scheduled waiting completed after 898424ms","durationMs":898424}
+{"timestamp":"2026-12-23T03:43:47.908Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-26","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T03:43:47.944Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-26","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":32,"status":"PASSED"}
+{"timestamp":"2026-12-23T03:43:48.058Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-26","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T03:58:47.916Z","kind":"wait","detail":"Scheduled waiting completed after 899799ms","durationMs":899799}
+{"timestamp":"2026-12-23T03:58:47.918Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-27","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-23T03:58:49.386Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-27","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-23T03:58:49.457Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-27","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T03:58:49.486Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-27","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T03:58:49.537Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-27","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":48,"status":"PASSED"}
+{"timestamp":"2026-12-23T03:58:49.681Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-27","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T04:13:47.909Z","kind":"wait","detail":"Scheduled waiting completed after 898164ms","durationMs":898164}
+{"timestamp":"2026-12-23T04:13:47.911Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-28","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T04:13:47.958Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-28","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":42,"status":"PASSED"}
+{"timestamp":"2026-12-23T04:13:48.077Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-28","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T04:28:47.909Z","kind":"wait","detail":"Scheduled waiting completed after 899772ms","durationMs":899772}
+{"timestamp":"2026-12-23T04:28:47.910Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-29","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-23T04:28:49.299Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-29","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-23T04:28:49.376Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-29","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T04:28:49.402Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-29","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T04:28:49.448Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-29","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":43,"status":"PASSED"}
+{"timestamp":"2026-12-23T04:28:49.554Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-29","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T04:43:47.906Z","kind":"wait","detail":"Scheduled waiting completed after 898296ms","durationMs":898296}
+{"timestamp":"2026-12-23T04:43:47.908Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-30","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T04:43:47.944Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-30","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":32,"status":"PASSED"}
+{"timestamp":"2026-12-23T04:43:48.058Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-30","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T04:58:47.918Z","kind":"wait","detail":"Scheduled waiting completed after 899804ms","durationMs":899804}
+{"timestamp":"2026-12-23T04:58:47.919Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-scout-31","detail":"Starting scheduled scout activity"}
+{"timestamp":"2026-12-23T04:58:50.208Z","kind":"scout","cycleId":"shift-20261222212847903-7cec80-scout-31","detail":"0 live findings; no eligible maintenance task"}
+{"timestamp":"2026-12-23T04:58:50.286Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-scout-31","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T04:58:50.312Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-31","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T04:58:50.352Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-31","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":37,"status":"PASSED"}
+{"timestamp":"2026-12-23T04:58:50.466Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-31","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T05:13:47.905Z","kind":"wait","detail":"Scheduled waiting completed after 897377ms","durationMs":897377}
+{"timestamp":"2026-12-23T05:13:47.907Z","kind":"cycle-start","cycleId":"shift-20261222212847903-7cec80-regression-32","detail":"Starting scheduled regression activity"}
+{"timestamp":"2026-12-23T05:13:47.954Z","kind":"regression","cycleId":"shift-20261222212847903-7cec80-regression-32","detail":"1000 independent regression scenarios executed; 0 failed","durationMs":42,"status":"PASSED"}
+{"timestamp":"2026-12-23T05:13:48.092Z","kind":"report","cycleId":"shift-20261222212847903-7cec80-regression-32","detail":"Live dashboard refreshed"}
+{"timestamp":"2026-12-23T05:28:47.907Z","kind":"wait","detail":"Scheduled waiting completed after 899750ms","durationMs":899750}
+{"timestamp":"2026-12-23T05:28:47.909Z","kind":"shift-end","detail":"Configured wall-clock duration elapsed; shift completed"}

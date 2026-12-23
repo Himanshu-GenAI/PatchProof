@@ -1,0 +1,33 @@
+{
+  "shiftId": "recovery-test-1798018789530",
+  "source": "development-recovery-test",
+  "taskId": "engineer-77d7c7b08ae6",
+  "originalProcessId": 22496,
+  "startedAt": "2026-12-23T09:39:49.530Z",
+  "interrupted": true,
+  "lastCompletedComparison": 500,
+  "terminationTime": "2026-12-23T09:40:03.909Z",
+  "terminationObserved": true,
+  "newProcessId": 13428,
+  "resumeTimestamp": "2026-12-23T09:40:03.925Z",
+  "firstComparisonAfterRecovery": 501,
+  "resumedProcessEvaluatedComparisons": 99500,
+  "completedOperationsSkipped": 500,
+  "repeatedCompletedOperations": 0,
+  "inputTraceMatchedReference": true,
+  "finalComparisonCount": 100000,
+  "finalVerificationResult": {
+    "comparisonCount": 100000,
+    "matchingComparisons": 100000,
+    "mismatchCount": 0,
+    "finalVerdict": "PASSED_LOCAL_CHECKS",
+    "patchIdentity": "b7fcbb42d1bae026792b555b47a7662db31b94cc722c795cab927c7454812079"
+  },
+  "referenceVerificationResult": {
+    "comparisonCount": 100000,
+    "matchingComparisons": 100000,
+    "mismatchCount": 0,
+    "finalVerdict": "PASSED_LOCAL_CHECKS",
+    "patchIdentity": "b7fcbb42d1bae026792b555b47a7662db31b94cc722c795cab927c7454812079"
+  }
+}

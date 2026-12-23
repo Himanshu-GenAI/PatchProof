@@ -1,224 +1,111 @@
 # PatchProof
 
-PatchProof is a TypeScript proof-of-concept for the WeMakeDevs Night Shift Hackathon. It explores an evidence-first maintenance workflow: Scout selects safe maintenance work, Engineer prepares an isolated proposal, Verifier compares baseline and proposed behavior, and Reporter turns recorded evidence into a morning dashboard.
+**Overnight maintenance for a TypeScript shopping cart** · WeMakeDevs Night Shift 2026
 
-> **Important:** The checked-in recovery workflow and dashboard demonstrations are controlled development tests. They are not an unattended overnight run and do not claim that the official overnight requirement has already been completed.
+PatchProof watches SonarQube Cloud for maintenance work, checks MiniCart behavior on a schedule, and gives a developer a morning report. When Scout finds an eligible issue, Tirion can propose a focused change in a separate Git worktree. A human reviews the evidence before merging.
 
-## What the project does
+[Eight-hour log](runs/night-shift/activity.log) · [Morning report](runs/night-shift/morning-report.md) · [Structured events](runs/night-shift/events.jsonl) · [Recovery test results](runs/night-shift/recovery-summary.json)
 
-### Scout
+## What happened on December 23
 
-Scout can read either an explicitly labelled SonarQube fixture or live SonarQube Cloud findings. It filters out sensitive paths, security-sensitive findings, tests, and unsupported files before selecting one MiniCart maintenance candidate.
+The completed live shift ran from **2:58:47 AM to 10:58:47 AM IST** on December 23, 2026. The [log](runs/night-shift/activity.log) records UTC, from `2026-12-22T21:28:47.903Z` to `2026-12-23T05:28:47.909Z`. Search for `SHIFT-START` and `SHIFT-END` to verify the interval.
 
-### Engineer
+| Measure | Observed |
+| --- | --- |
+| Shift | `shift-20261222212847903-7cec80` |
+| Code revision | [b371128](https://github.com/Himanshu-GenAI/PatchProof/commit/b371128ad2bdcbc96f42c19f7584a82f1400bf0f) |
+| SonarQube queries | 16, scheduled every 30 minutes |
+| MiniCart regression checks | 32 batches of 1,000, scheduled every 15 minutes |
+| Results | 32,000 passed, 0 failed |
+| Recorded main branch quality gate | Passed |
+| Operational failures / skipped operations / recoveries | 0 / 0 / 0 |
 
-Engineer creates an isolated Git worktree and can invoke Tirion headlessly through the installed Omega/Tirion integration. The Engineer prompt restricts the approved file, forbids commits and pushes, and records a sanitized patch and evidence. The development command uses a clearly labelled test candidate; live mode requires explicit `--live` configuration.
+Scout found no eligible issues. Engineer proposed no patches, so the Verifier had no before-and-after comparisons to run. The 32,000 checks exercised the existing shopping cart independently. The shift spent about 27 seconds processing and most of the eight hours waiting for scheduled checks.
 
-### Verifier
+An earlier attempt was interrupted by a laptop restart. The completed shift started fresh. Its eight hours exclude that earlier attempt. The recovery demonstration below was a separate controlled test.
 
-Verifier creates baseline and proposed worktrees, runs the baseline and modified tests, and performs deterministic MiniCart behavior comparisons. The current normal verification configuration is 10,000 comparisons with a recorded seed. Recovery tests use a larger 100,000-comparison workload so interruption is observable.
+For the visual report, download [morning-report.html](runs/night-shift/morning-report.html) and open it in a browser. GitHub's file viewer shows the source. The [Markdown summary](runs/night-shift/morning-report.md) is readable directly on GitHub.
 
-Verifier checkpoints include the comparison index, patch identity, configuration, mismatches, evaluation counts, and generated-input trace batches. A resumed process validates those values before reuse. Completed comparison positions are skipped before either implementation is evaluated.
+## How the team works
 
-### Reporter
+| Role | Responsibility |
+| --- | --- |
+| Scout | Queries SonarQube, filters sensitive and unsupported paths, and prioritizes eligible MiniCart issues. |
+| Engineer | Uses headless Tirion in an isolated Git worktree to propose a small change for review. |
+| Verifier | Runs the original and proposed tests, then compares both implementations on identical inputs. Matching examples cannot guarantee correctness. |
+| Reporter | Builds a timeline, test results, quality status, and review actions from saved evidence. |
 
-Reporter generates:
+[Future AGI Omega](src/patchproof/workflow.ts) coordinates the agent steps. The [overnight scheduler](src/patchproof/overnight.ts) persists shift state and runs [regression checks](src/patchproof/regression.ts) independently of issue discovery. Omega workflow checkpoints and Verifier batch progress are stored separately. A passing main branch gate cannot approve an unreviewed patch. Check the proposed revision with SonarQube before merging. PatchProof does not automatically merge changes.
 
-- `reports/development/latest.html`
-- `reports/development/latest.json`
-- `reports/development/latest.md`
+## Run locally
 
-The dashboard shows shift status, proposed code changes, test and behavior evidence, quality-gate status, human attention items, and genuine controlled recovery evidence when it exists. Development runs are labelled and are never presented as official overnight activity.
-
-### Omega workflow and persistent checkpoints
-
-The normal maintenance workflow uses Future AGI Omega with file-backed checkpoint storage and workflow resume support. The controlled recovery workflow uses the installed Omega `AgentWorkflowRunner`, `OmegaRuntime`, `ToolRegistry`, workflow steps, `runner.run`, and `runner.resume` APIs. Omega checkpoints and Verifier batch checkpoints are stored separately and written atomically.
-
-### SonarQube Cloud
-
-Live SonarQube Cloud mode requires explicit environment configuration. It never silently falls back to fixture data. Network, authentication, missing configuration, and malformed responses fail visibly.
-
-## Requirements and installation
-
-- Node.js 22.18 or newer
-- npm
-- Git
-- A Git checkout
-
-Install from a fresh clone:
+Use Git, npm and Node.js 22.18+ with TypeScript stripping enabled. The recorded run used Node.js 24.14.1 on Windows. Run these commands in PowerShell in a writable Git checkout.
 
 ```powershell
+git clone https://github.com/Himanshu-GenAI/PatchProof.git
+Set-Location PatchProof
 npm ci
 npm run typecheck
 npm test
 ```
 
-No SonarQube token, Tirion provider key, or existing `storage/` directory is required for the controlled recovery test. The recovery test uses the sanitized fixture under `fixtures/recovery/`.
-
-## Environment configuration
-
-Copy the example file and fill it only for live SonarQube work:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-The relevant values are:
-
-```text
-SONARQUBE_URL=https://sonarcloud.io
-SONARQUBE_TOKEN=your-token
-SONARQUBE_PROJECT_KEY=your-project-key
-SONARQUBE_ORGANIZATION=your-organization
-```
-
-`.env` is ignored by Git. Never commit credentials.
-
-## Development versus live mode
-
-Development commands use clearly labelled synthetic or fixture inputs:
-
-```powershell
-npm run scout
-npm run engineer:dev
-npm run verify:dev -- --task engineer-77d7c7b08ae6
-npm run report:dev
-```
-
-Live commands require explicit `--live` and valid SonarQube configuration:
-
-```powershell
-npm run scout -- --live
-npm run shift -- --live
-npm run report -- --live
-```
-
-The development recovery fixture is not a SonarQube finding and is not official overnight evidence. The fixture patch is a small readability-only MiniCart change that combines membership and coupon discounts into `totalDiscount`.
-
-## Recovery test
-
-The automated recovery test performs a real child-process interruption:
-
-1. Copy the checked-in sanitized Engineer evidence and patch into a temporary recovery workspace.
-2. Start an Omega-backed Verifier child process.
-3. Wait for a real intermediate batch checkpoint.
-4. Terminate only that child process.
-5. Start a new process and resume the saved Omega checkpoint and Verifier batch checkpoint.
-6. Run a separate uninterrupted reference process.
-7. Compare final results and generated-input trace evidence.
-
-Run it with:
+### Reproduce the pull-the-plug test
 
 ```powershell
 npm run recovery:test
 ```
 
-Useful development-demo commands:
+The [recovery test](src/patchproof/recovery.ts) uses a [saved MiniCart proposal](fixtures/recovery/) and needs no SonarQube credentials or Tirion provider key. It starts a dedicated worker, waits for a real intermediate checkpoint, forcibly terminates that worker, and starts another process. Omega resumes the workflow, and the Verifier skips completed batches. A separate uninterrupted run checks the results and input sequence.
+
+In the [recorded test](runs/night-shift/recovery-summary.json), worker 22496 stopped after checkpoint 500. Worker 13428 started at comparison 501 and evaluated the remaining 99,500. All 100,000 results matched, with zero repeated completed comparisons. Work between checkpoints may be retried. This test covers Verifier recovery on a controlled input. It does not exercise live Tirion calls or remote SonarQube recovery.
+
+### Run a live shift
+
+1. Install and authenticate Sonar's Tirion CLI. Check provider access and spending limits before leaving it unattended.
+2. Connect your own GitHub repository to SonarQube Cloud. Keep the required quality gate unchanged.
+3. Create a local configuration from [.env.example](.env.example) if you do not already have one.
 
 ```powershell
-npm run recovery:demo
-npm run recovery:status
-npm run recovery:resume
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-To reproduce a manual crash:
+Set `SONARQUBE_URL`, `SONARQUBE_TOKEN`, `SONARQUBE_PROJECT_KEY`, and `SONARQUBE_ORGANIZATION` locally. Never commit the token. Run the preflight and review all warnings, including the provider budget.
 
 ```powershell
-npm run recovery:demo
-npm run recovery:status
+npm run overnight:check
 ```
 
-Wait until the status shows a positive `completedComparison` and a positive `remainingComparisons`. Then terminate only the PID recorded for the demonstration:
+Choose **one** command for the desired run. A rehearsal uses shorter intervals.
 
 ```powershell
-$state = Get-Content ".\storage\recovery-demo\demo-process.json" | ConvertFrom-Json
-Stop-Process -Id $state.pid -Force
+# 15-minute rehearsal
+npm run overnight -- --live --minutes 15
+
+# Eight-hour shift
+npm run overnight -- --live --hours 8
 ```
 
-Resume in a new process:
+Keep the computer awake and connected. From a separate terminal, inspect progress and open the latest report once generated.
 
 ```powershell
-npm run recovery:status
-npm run recovery:resume
-npm run recovery:status
+npm run overnight:status
+Start-Process .\reports\live\latest.html
 ```
 
-The test evidence is written below `storage/recovery-tests/`, which is intentionally ignored and separate from official live evidence. The checked-in fixture remains the reproducible source; private historical Engineer evidence is not required.
+If the process stops unexpectedly, first confirm the original worker is gone. Run `npm run overnight:resume` to continue the saved shift. Its original finish time remains in effect. Starting another shift creates a new ID.
 
-## Recovery limitations
+### Explore the development example
 
-- Verifier isolation uses temporary Git worktrees. The parent repository must be a valid Git checkout with the referenced baseline available.
-- A process can have legitimate in-memory work after its last atomic checkpoint. After a forced termination, that exact uncheckpointed amount cannot be observed retrospectively; the resumed process records its actual first evaluation and starts from the last persisted checkpoint.
-- The controlled recovery test is Verifier-only. Tirion is outside its scope, so the evidence reports that Tirion invocation count is not applicable rather than claiming a measured zero.
-- Live SonarQube recovery, unattended scheduling, GitHub pull requests, and merge automation are not implemented here.
-- The project does not claim that the official overnight run has been completed.
+`npm run scout` uses fixture data. With Tirion configured, run `npm run engineer:dev`, then `npm run verify:dev -- --task <task-id>` using the returned task ID, followed by `npm run report:dev`. Open `reports/development/latest.html`. This demonstration is separate from live evidence.
 
-## Current verification results
+## Evidence and privacy
 
-The current workspace has been verified with:
+The public `runs/night-shift/` folder contains selected live logs and reports plus a separate recovery summary. The recovery summary includes selected fields from the recorded test and omits local paths and the full input trace. Raw state, private logs, credentials and temporary worktrees stay local. Review exports before publishing.
 
-```text
-npm run typecheck     Passed
-npm test              7 test files passed, 44 tests passed, 0 failed
-npm run recovery:test Passed; real child termination and fresh-process resume
-npm run report:dev    Passed
-```
+## Tools and disclosure
 
-A separate GUID-named temporary Git repository containing only public source, configuration, package files, README, license, and sanitized fixtures was also verified:
-
-```text
-npm ci                 Passed
-npm run typecheck      Passed
-npm test               7 test files passed, 44 tests passed, 0 failed
-npm run recovery:test  Passed; 100,000 matching comparisons and 0 repeated evaluations
-```
-
-The clean `npm ci` reported package-audit findings from the dependency tree: 1 moderate and 2 critical advisories. No automatic audit fix was run.
-
-The latest controlled recovery evidence measured:
-
-```text
-100,000 final comparisons
-100,000 matching comparisons
-0 mismatches
-0 repeated completed comparisons
-```
-
-## GitHub readiness
-
-The following are intended to be tracked:
-
-- `src/patchproof/` source and tests
-- `fixtures/` sanitized fixtures
-- `vitest.config.ts`
-- `package.json` and `package-lock.json`
-- `.env.example`
-- `README.md`
-- `LICENSE`
-
-The following remain ignored:
-
-- `.env` and environment variants
-- `node_modules/`
-- `storage/`
-- generated reports and logs
-- temporary files
-- isolated worktrees
-
-Before committing, inspect the exact file list and run a bounded secret scan:
-
-```powershell
-git status --short
-git diff --cached --name-only
-Get-ChildItem -Recurse -File -Path src,fixtures | Select-String -Pattern 'SONARQUBE_TOKEN\s*=|Bearer\s+[A-Za-z0-9._-]+|api[_-]?key\s*[:=]|password\s*[:=]' -CaseSensitive:$false
-```
-
-The scan should report no credential values. Do not stage `storage/`, `.env`, generated logs, or worktrees.
-
-## Assistance disclosure
-
-ChatGPT/Codex was used for planning, review, and implementation assistance in this development session. Tirion is the primary coding tool integrated into the Engineer workflow. This disclosure does not imply that the official unattended overnight requirement has been completed.
+Tirion was the primary coding tool and powers the Engineer workflow. Future AGI Omega coordinates execution. SonarQube Cloud provides findings and the quality gate. ChatGPT/Codex assisted with planning, implementation guidance, troubleshooting, verification, documentation and demo production. The recovery clip uses a monitor of real test processes with waiting periods cut. The earlier live monitoring clip shows the interrupted attempt. FFmpeg was used for video preparation.
 
 ## License
 
-PatchProof is released under the MIT License. See [LICENSE](LICENSE).
+[MIT](LICENSE)
