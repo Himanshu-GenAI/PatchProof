@@ -6,6 +6,14 @@ PatchProof watches SonarQube Cloud for maintenance work, checks MiniCart behavio
 
 [Eight-hour log](runs/night-shift/activity.log) · [Morning report](runs/night-shift/morning-report.md) · [Structured events](runs/night-shift/events.jsonl) · [Recovery test results](runs/night-shift/recovery-summary.json)
 
+## Project demo
+
+[![Watch the PatchProof demo on YouTube](https://i.ytimg.com/vi/FodumyBgTbQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=FodumyBgTbQ)
+
+[Watch the demo on YouTube (2:55)](https://www.youtube.com/watch?v=FodumyBgTbQ)
+
+See how Tirion proposes a change, how Omega resumes verification at comparison 501 after a worker stops, and what the morning report shows after eight hours of unattended monitoring.
+
 ## What happened on December 23
 
 The completed live shift ran from **2:58:47 AM to 10:58:47 AM IST** on December 23, 2026. The [log](runs/night-shift/activity.log) records UTC, from `2026-12-22T21:28:47.903Z` to `2026-12-23T05:28:47.909Z`. Search for `SHIFT-START` and `SHIFT-END` to verify the interval.
